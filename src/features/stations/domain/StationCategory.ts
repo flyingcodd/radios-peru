@@ -1,0 +1,9 @@
+// Categorías propias del dominio. El adaptador las traduce a tags de Radio Browser.
+export type StationCategory = 'all' | 'news' | 'music' | 'sports';
+
+export const STATION_CATEGORIES: readonly StationCategory[] = [
+  'all',
+  'news',
+  'music',
+  'sports',
+];
