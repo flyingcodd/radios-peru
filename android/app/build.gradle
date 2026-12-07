@@ -1,6 +1,8 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+// react-native-config: lee el .env y lo expone en BuildConfig y en JS.
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -78,12 +80,18 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.radiosperu"
+    buildFeatures {
+        // react-native-config necesita BuildConfig (AGP 8 lo desactiva por defecto).
+        buildConfig true
+    }
     defaultConfig {
         applicationId "com.radiosperu"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        // react-native-config busca BuildConfig en este paquete.
+        resValue "string", "build_config_package", "com.radiosperu"
     }
     signingConfigs {
         debug {

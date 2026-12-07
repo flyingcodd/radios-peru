@@ -1,0 +1,21 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StationsDependenciesProvider } from '../../features/stations';
+import { dependencies } from './dependencies';
+import { queryClient } from './queryClient';
+
+/** Todos los providers globales de la app, en un solo lugar. */
+export function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <StationsDependenciesProvider
+          stationRepository={dependencies.stationRepository}
+        >
+          {children}
+        </StationsDependenciesProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
+  );
+}

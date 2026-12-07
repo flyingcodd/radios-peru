@@ -7,6 +7,8 @@ import {
   CategoryFilter,
   FeaturedStationCard,
   StationCarousel,
+  useStationsByCategory,
+  useTopStations,
   type Station,
   type StationCategory,
 } from '../../features/stations';
@@ -21,9 +23,10 @@ export function HomeScreen() {
   const insets = useSafeAreaInsets();
   const [category, setCategory] = useState<StationCategory>('all');
 
-  // TODO: obtener con getStationsByCategory/getTopStations desde AppProviders (TanStack Query).
-  const featured: Station | null = null;
-  const popular: Station[] = [];
+  const top = useTopStations({ limit: 1 });
+  const byCategory = useStationsByCategory({ category });
+  const featured = top.data?.[0] ?? null;
+  const popular = byCategory.data ?? [];
 
   // TODO: conectar con el caso de uso PlayStation de player.
   const handlePlay = (_station: Station) => {};
@@ -51,7 +54,12 @@ export function HomeScreen() {
         />
       </View>
 
-      <Button title='hola' onPress={() => {}} accessibilityLabel='Hola' loading />
+      <Button
+        title="hola"
+        onPress={() => {}}
+        accessibilityLabel="Hola"
+        loading
+      />
       {featured && (
         <View style={styles.padded}>
           <FeaturedStationCard station={featured} onPlay={handlePlay} />

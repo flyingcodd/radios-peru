@@ -4,3 +4,9 @@ jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
 );
+
+// react-native-config es nativo: en los tests se usan valores fijos.
+jest.mock('react-native-config', () => ({
+  __esModule: true,
+  default: { APP_API_URL: 'http://localhost:3000', COUNTRY_CODE: 'PE' },
+}));
