@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { usePlayer } from '../../features/player';
 import {
   CategoryFilter,
   FeaturedStationCard,
@@ -28,8 +29,8 @@ export function HomeScreen() {
   const featured = top.data?.[0] ?? null;
   const popular = byCategory.data ?? [];
 
-  // TODO: conectar con el caso de uso PlayStation de player.
-  const handlePlay = (_station: Station) => {};
+  const { play } = usePlayer();
+  const handlePlay = (station: Station) => play(station);
   // TODO: navegar al detalle de la emisora.
   const handleOpenStation = (_station: Station) => {};
   const handleSearch = () => navigation.navigate('Explore');

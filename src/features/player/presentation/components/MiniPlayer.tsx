@@ -7,20 +7,31 @@ import {
   typography,
 } from '../../../../shared/config';
 import { StationArtwork, type Station } from '../../../stations';
+import type { PlaybackStatus } from '../../domain/PlaybackStatus';
 import { PlayPauseButton } from './PlayPauseButton';
 
 type Props = {
   station: Station | null;
-  isPlaying: boolean;
+  status: PlaybackStatus;
   onToggle: () => void;
   onPress?: () => void;
 };
 
+const STATUS_LABEL: Partial<Record<PlaybackStatus, string>> = {
+  loading: 'Conectando…',
+  paused: 'En pausa',
+  error: 'No se pudo reproducir',
+};
+
 // Se monta una sola vez en TabNavigator, encima de la barra de tabs.
-export function MiniPlayer({ station, isPlaying, onToggle, onPress }: Props) {
+export function MiniPlayer({ station, status, onToggle, onPress }: Props) {
   if (!station) {
     return null;
   }
+  const label =
+    STATUS_LABEL[status] ??
+    ['En vivo', station.city].filter(Boolean).join(' · ');
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -32,11 +43,17 @@ export function MiniPlayer({ station, isPlaying, onToggle, onPress }: Props) {
         <Text style={styles.name} numberOfLines={1}>
           {station.name}
         </Text>
-        <Text style={styles.status} numberOfLines={1}>
-          {['En vivo', station.city].filter(Boolean).join(' · ')}
+        <Text
+          style={[styles.status, status === 'error' && styles.statusError]}
+          numberOfLines={1}
+        >
+          {label}
         </Text>
       </View>
-      <PlayPauseButton isPlaying={isPlaying} onToggle={onToggle} />
+      <PlayPauseButton
+        isPlaying={status === 'playing' || status === 'loading'}
+        onToggle={onToggle}
+      />
     </Pressable>
   );
 }
@@ -55,4 +72,5 @@ const styles = StyleSheet.create({
   texts: { flex: 1, gap: 2 },
   name: { ...typography.bodyLargeMedium, color: colors.text.primary },
   status: { ...typography.captionSemibold, color: colors.state.live },
+  statusError: { color: colors.text.secondary },
 });

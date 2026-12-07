@@ -10,3 +10,9 @@ jest.mock('react-native-config', () => ({
   __esModule: true,
   default: { APP_API_URL: 'http://localhost:3000', COUNTRY_CODE: 'PE' },
 }));
+
+// react-native-video es nativo: en los tests se reemplaza por un componente vacío.
+jest.mock('react-native-video', () => ({
+  __esModule: true,
+  default: () => null,
+}));

@@ -5,6 +5,7 @@
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import App from '../App';
+import { queryClient } from '../src/app/providers';
 
 // Repositorio falso: el test no debe hacer peticiones reales a Radio Browser.
 jest.mock('../src/app/providers/dependencies', () => ({
@@ -25,4 +26,9 @@ test('renders correctly', async () => {
   await ReactTestRenderer.act(() => {
     renderer?.unmount();
   });
+});
+
+// Limpia la caché de TanStack Query: sus timers dejan a Jest esperando al terminar.
+afterAll(() => {
+  queryClient.clear();
 });
