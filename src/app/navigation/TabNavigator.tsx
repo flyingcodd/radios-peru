@@ -3,7 +3,7 @@ import {
   createBottomTabNavigator,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { FavoritesScreen } from '../../features/favorites';
 import { MiniPlayer, usePlayer } from '../../features/player';
 import { ExploreScreen } from '../../features/stations';
@@ -11,22 +11,22 @@ import { colors, typography } from '../../shared/config';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import type { TabParamList } from './types';
-import { CompassIcon } from 'lucide-react-native';
+import { CompassIcon, Home, Heart, Menu } from 'lucide-react-native';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
 // TODO: cambiar los glifos por íconos reales cuando se elija librería de íconos.
 const HomeTabIcon = ({ color }: { color: string }) => (
-  <Text style={[styles.icon, { color }]}>⌂</Text>
+  <Home color={color} size={22} />
 );
 const ExploreTabIcon = ({ color }: { color: string }) => (
   <CompassIcon color={color} size={22} />
 );
 const FavoritesTabIcon = ({ color }: { color: string }) => (
-  <Text style={[styles.icon, { color }]}>♡</Text>
+  <Heart color={color} size={22} />
 );
 const SettingsTabIcon = ({ color }: { color: string }) => (
-  <Text style={[styles.icon, { color }]}>☰</Text>
+  <Menu color={color} size={22} />
 );
 
 // El MiniPlayer va encima de la barra para que se vea en todas las tabs.
