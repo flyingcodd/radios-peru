@@ -1,19 +1,51 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
 import { colors, typography } from '../../config';
 
-type Props = {
+type Props = Omit<ViewProps, 'style' | 'children'> & {
+  /** Título de la sección. */
   title: string;
+  /** Texto de la acción de la derecha, por ejemplo "Ver todo". */
   actionLabel?: string;
+  /** Se llama al tocar la acción. Sin esto, la acción no se muestra. */
   onAction?: () => void;
+  /**
+   * Se suma a los estilos base (no los reemplaza).
+   * Úsalo para ajustes de layout: margin, padding.
+   */
+  style?: StyleProp<ViewStyle>;
 };
 
-// Título de sección con una acción opcional a la derecha ("Ver todo").
-export function SectionHeader({ title, actionLabel, onAction }: Props) {
+/**
+ * Título de sección con una acción opcional a la derecha.
+ * Acepta todas las props de `View` (excepto `children`).
+ *
+ * @example
+ * <SectionHeader title="Populares" actionLabel="Ver todo" onAction={openAll} />
+ */
+export function SectionHeader({
+  title,
+  actionLabel,
+  onAction,
+  style,
+  ...rest
+}: Props) {
   return (
-    <View style={styles.row}>
+    <View {...rest} style={[styles.row, style]}>
       <Text style={styles.title}>{title}</Text>
       {actionLabel && onAction && (
-        <Pressable accessibilityRole="button" onPress={onAction}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={actionLabel}
+          onPress={onAction}
+        >
           <Text style={styles.action}>{actionLabel}</Text>
         </Pressable>
       )}

@@ -1,20 +1,43 @@
-import { StyleSheet, Text, View } from 'react-native';
+import {
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
 import { colors, radius, spacing, typography } from '../../config';
 
-type Props = {
+type Props = Omit<ViewProps, 'style' | 'children'> & {
+  /** Texto de la etiqueta, por ejemplo "EN VIVO". */
   label: string;
+  /** Color del borde, el punto y el texto. @default colors.state.live */
   color?: string;
+  /** Muestra un punto antes del texto. @default false */
   withDot?: boolean;
+  /**
+   * Se suma a los estilos base (no los reemplaza).
+   * Úsalo para ajustes de layout: margin, alignSelf.
+   */
+  style?: StyleProp<ViewStyle>;
 };
 
-// Etiqueta corta, por ejemplo "EN VIVO".
+/**
+ * Etiqueta corta de estado. Acepta todas las props de `View`
+ * (excepto `children`).
+ *
+ * @example
+ * <Badge label="EN VIVO" withDot />
+ */
 export function Badge({
   label,
   color = colors.state.live,
   withDot = false,
+  style,
+  ...rest
 }: Props) {
   return (
-    <View style={[styles.base, { borderColor: color }]}>
+    <View {...rest} style={[styles.base, { borderColor: color }, style]}>
       {withDot && <View style={[styles.dot, { backgroundColor: color }]} />}
       <Text style={[styles.label, { color }]}>{label}</Text>
     </View>

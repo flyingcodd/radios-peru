@@ -12,7 +12,7 @@ import {
 } from '../../features/stations';
 import { colors, spacing, typography } from '../../shared/config';
 import { getGreeting } from '../../shared/lib';
-import { IconButton, SectionHeader } from '../../shared/ui';
+import { Button, IconButton, SectionHeader } from '../../shared/ui';
 import type { TabParamList } from '../navigation/types';
 
 // Pantalla Inicio: solo arma piezas de las features, no tiene lógica propia.
@@ -51,6 +51,7 @@ export function HomeScreen() {
         />
       </View>
 
+      <Button title='hola' onPress={() => {}} accessibilityLabel='Hola' loading />
       {featured && (
         <View style={styles.padded}>
           <FeaturedStationCard station={featured} onPlay={handlePlay} />
