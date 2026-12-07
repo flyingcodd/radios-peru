@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import {
   Pressable,
-  PressableProps,
-  StyleProp,
+  type PressableProps,
+  type StyleProp,
   StyleSheet,
-  ViewStyle,
+  type ViewStyle,
 } from 'react-native';
 import { colors } from '../../config';
 

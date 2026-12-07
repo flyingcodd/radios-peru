@@ -1,10 +1,10 @@
 import {
-  StyleProp,
+  type StyleProp,
   StyleSheet,
   Text,
   View,
-  ViewProps,
-  ViewStyle,
+  type ViewProps,
+  type ViewStyle,
 } from 'react-native';
 import { colors, radius, spacing, typography } from '../../config';
 

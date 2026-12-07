@@ -1,10 +1,10 @@
 import {
   Pressable,
-  PressableProps,
-  StyleProp,
+  type PressableProps,
+  type StyleProp,
   StyleSheet,
   Text,
-  ViewStyle,
+  type ViewStyle,
 } from 'react-native';
 import { colors, radius, spacing, typography } from '../../config';
 

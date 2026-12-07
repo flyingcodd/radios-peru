@@ -12,5 +12,8 @@ export function unwrap<T, E>(result: Result<T, E>): T {
   if (result.ok) {
     return result.value;
   }
+  // Se lanza el error de dominio tal cual (no un Error) para que la UI
+  // pueda leer su `kind`. Es intencional.
+  // eslint-disable-next-line @typescript-eslint/only-throw-error
   throw result.error;
 }

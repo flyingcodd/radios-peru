@@ -17,8 +17,9 @@ const Tab = createBottomTabNavigator<TabParamList>();
 // TODO: cambiar los glifos por íconos reales cuando se elija librería de íconos.
 const tabIcon =
   (glyph: string) =>
-  ({ color }: { color: string }) =>
-    <Text style={[styles.icon, { color }]}>{glyph}</Text>;
+  ({ color }: { color: string }) => (
+    <Text style={[styles.icon, { color }]}>{glyph}</Text>
+  );
 
 // El MiniPlayer va encima de la barra para que se vea en todas las tabs.
 function TabBarWithMiniPlayer(props: BottomTabBarProps) {

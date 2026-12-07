@@ -8,10 +8,7 @@ export type AxiosHttpClientConfig = {
   headers?: Record<string, string>;
   /** Token para el header Authorization (solo para APIs que lo requieran). */
   getAuthToken?: () =>
-    | string
-    | null
-    | undefined
-    | Promise<string | null | undefined>;
+    string | null | undefined | Promise<string | null | undefined>;
 };
 
 /** ADAPTADOR: implementa HttpClient con axios. */
