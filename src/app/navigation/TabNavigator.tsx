@@ -11,15 +11,23 @@ import { colors, typography } from '../../shared/config';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import type { TabParamList } from './types';
+import { CompassIcon } from 'lucide-react-native';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
 // TODO: cambiar los glifos por íconos reales cuando se elija librería de íconos.
-const tabIcon =
-  (glyph: string) =>
-  ({ color }: { color: string }) => (
-    <Text style={[styles.icon, { color }]}>{glyph}</Text>
-  );
+const HomeTabIcon = ({ color }: { color: string }) => (
+  <Text style={[styles.icon, { color }]}>⌂</Text>
+);
+const ExploreTabIcon = ({ color }: { color: string }) => (
+  <CompassIcon color={color} size={22} />
+);
+const FavoritesTabIcon = ({ color }: { color: string }) => (
+  <Text style={[styles.icon, { color }]}>♡</Text>
+);
+const SettingsTabIcon = ({ color }: { color: string }) => (
+  <Text style={[styles.icon, { color }]}>☰</Text>
+);
 
 // El MiniPlayer va encima de la barra para que se vea en todas las tabs.
 function TabBarWithMiniPlayer(props: BottomTabBarProps) {
@@ -46,27 +54,31 @@ export function TabNavigator() {
         tabBarInactiveTintColor: colors.icon.secondary,
         tabBarStyle: styles.tabBar,
         tabBarLabelStyle: typography.tabLabel,
+        animation: 'shift',
       }}
     >
       <Tab.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: 'Inicio', tabBarIcon: tabIcon('⌂') }}
+        options={{ title: 'Inicio', tabBarIcon: HomeTabIcon }}
       />
       <Tab.Screen
         name="Explore"
         component={ExploreScreen}
-        options={{ title: 'Explorar', tabBarIcon: tabIcon('◎') }}
+        options={{
+          title: 'Explorar',
+          tabBarIcon: ExploreTabIcon,
+        }}
       />
       <Tab.Screen
         name="Favorites"
         component={FavoritesScreen}
-        options={{ title: 'Favoritos', tabBarIcon: tabIcon('♡') }}
+        options={{ title: 'Favoritos', tabBarIcon: FavoritesTabIcon }}
       />
       <Tab.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{ title: 'Ajustes', tabBarIcon: tabIcon('☰') }}
+        options={{ title: 'Ajustes', tabBarIcon: SettingsTabIcon }}
       />
     </Tab.Navigator>
   );
