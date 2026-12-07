@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import {
   colors,
@@ -31,8 +32,7 @@ export function FeaturedStationCard({ station, isLive = true, onPlay }: Props) {
           )}
         </View>
         <IconButton
-          // TODO: cambiar el glifo por un ícono real cuando se elija librería de íconos.
-          icon={<Text style={styles.playIcon}>▶</Text>}
+          icon={Play}
           accessibilityLabel={`Reproducir ${station.name}`}
           onPress={() => onPlay(station)}
           size={56}
@@ -60,5 +60,4 @@ const styles = StyleSheet.create({
     color: colors.text.onBrand,
     opacity: 0.8,
   },
-  playIcon: { color: colors.icon.onBrand, fontSize: 22 },
 });

@@ -1,5 +1,6 @@
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
+import { Search } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -49,18 +50,13 @@ export function HomeScreen() {
           <Text style={styles.title}>Escucha el Perú</Text>
         </View>
         <IconButton
-          icon={<Text style={styles.searchIcon}>⌕</Text>}
+          icon={Search}
           accessibilityLabel="Buscar emisoras"
           onPress={handleSearch}
         />
       </View>
 
-      <Button
-        title="hola"
-        onPress={() => {}}
-        accessibilityLabel="Hola"
-        loading
-      />
+      <Button title="hola" onPress={() => {}} accessibilityLabel="Hola" />
       {featured && (
         <View style={styles.padded}>
           <FeaturedStationCard station={featured} onPlay={handlePlay} />
@@ -92,6 +88,5 @@ const styles = StyleSheet.create({
   },
   greeting: { ...typography.bodyMedium, color: colors.text.secondary },
   title: { ...typography.h1, color: colors.text.primary },
-  searchIcon: { color: colors.icon.primary, fontSize: 22 },
   padded: { paddingHorizontal: spacing['2xl'] },
 });

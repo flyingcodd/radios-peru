@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react-native';
 import {
   Pressable,
   type PressableProps,
@@ -9,10 +9,13 @@ import {
 import { colors } from '../../config';
 
 type Variant = 'surface' | 'primary';
+type IconColor = keyof typeof colors.icon;
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
-  /** Ícono a mostrar. Llega como nodo para no atarse a una librería de íconos. */
-  icon: ReactNode;
+  /** Componente de ícono de Lucide, ej. `Play`, `Search`. */
+  icon: LucideIcon;
+  /** Color del ícono, de `colors.icon`. @default según `variant` */
+  iconColor?: IconColor;
   /** Obligatorio: el botón no tiene texto visible. */
   accessibilityLabel: string;
   /** Diámetro del botón en px. @default 48 */
@@ -31,10 +34,12 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
  * (excepto `children`).
  *
  * @example
- * <IconButton icon={<Play />} accessibilityLabel="Reproducir" onPress={play} />
+ * import { Play } from 'lucide-react-native';
+ * <IconButton icon={Play} accessibilityLabel="Reproducir" onPress={play} />
  */
 export function IconButton({
-  icon,
+  icon: Icon,
+  iconColor,
   size = 48,
   variant = 'surface',
   disabled = false,
@@ -56,10 +61,18 @@ export function IconButton({
         style,
       ]}
     >
-      {icon}
+      <Icon
+        color={colors.icon[iconColor ?? defaultIconColor[variant]]}
+        size={Math.round(size * 0.45)}
+      />
     </Pressable>
   );
 }
+
+const defaultIconColor: Record<Variant, IconColor> = {
+  surface: 'primary',
+  primary: 'onBrand',
+};
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
