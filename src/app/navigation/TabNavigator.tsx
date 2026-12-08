@@ -87,7 +87,7 @@ export function TabNavigator() {
 const styles = StyleSheet.create({
   tabBarContainer: { backgroundColor: colors.bg.app },
   tabBar: {
-    backgroundColor: colors.bg.app,
+    backgroundColor: colors.bg.surface,
     borderTopColor: colors.border.subtle,
   },
   icon: { fontSize: 22 },
