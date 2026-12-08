@@ -32,8 +32,6 @@ export function HomeScreen() {
 
   const { play } = usePlayer();
   const handlePlay = (station: Station) => play(station);
-  // TODO: navegar al detalle de la emisora.
-  const handleOpenStation = (_station: Station) => {};
   const handleSearch = () => navigation.navigate('Explore');
 
   return (
@@ -71,7 +69,8 @@ export function HomeScreen() {
           onAction={handleSearch}
         />
       </View>
-      <StationCarousel stations={popular} onPressStation={handleOpenStation} />
+      {/* TODO: cuando exista el detalle de emisora, navegar ahí en vez de reproducir. */}
+      <StationCarousel stations={popular} onPressStation={handlePlay} />
     </ScrollView>
   );
 }

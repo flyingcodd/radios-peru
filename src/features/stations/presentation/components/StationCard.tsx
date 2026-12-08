@@ -15,7 +15,11 @@ export function StationCard({ station, onPress, size = 140 }: Props) {
     <Pressable
       accessibilityRole="button"
       onPress={() => onPress(station)}
-      style={[styles.card, { width: size }]}
+      style={({ pressed }) => [
+        styles.card,
+        { width: size },
+        pressed && styles.pressed,
+      ]}
     >
       <StationArtwork station={station} size={size} />
       <Text style={styles.name} numberOfLines={1}>
@@ -32,6 +36,7 @@ export function StationCard({ station, onPress, size = 140 }: Props) {
 
 const styles = StyleSheet.create({
   card: { gap: spacing.xs },
+  pressed: { opacity: 0.7, transform: [{ scale: 0.97 }] },
   name: {
     ...typography.bodyMediumSemibold,
     color: colors.text.primary,
