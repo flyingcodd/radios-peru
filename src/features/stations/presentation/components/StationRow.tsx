@@ -8,9 +8,12 @@ import { StationArtwork } from './StationArtwork';
 type Props = {
   station: Station;
   onPress: (station: Station) => void;
-  /** Es la emisora que está sonando: resalta la fila y muestra el ecualizador. */
+  /** Es la emisora cargada en el reproductor. */
   isActive?: boolean;
-  /** El audio avanza (anima el ecualizador). Solo aplica si `isActive`. */
+  /**
+   * El reproductor está sonando. Con `isActive`, la fila pasa al estado
+   * Playing de Figma (resaltada + ecualizador); en pausa queda en Default.
+   */
   isPlaying?: boolean;
   isFavorite?: boolean;
   /** Sin esto no se muestra el corazón. */
@@ -27,6 +30,7 @@ export function StationRow({
   onToggleFavorite,
 }: Props) {
   const meta = [station.city, station.tags[0]].filter(Boolean).join(' · ');
+  const playing = isActive && isPlaying;
   return (
     <Pressable
       accessibilityRole="button"
@@ -34,14 +38,14 @@ export function StationRow({
       onPress={() => onPress(station)}
       style={({ pressed }) => [
         styles.row,
-        isActive && styles.active,
+        playing && styles.active,
         pressed && styles.pressed,
       ]}
     >
       <StationArtwork station={station} size={56} />
       <View style={styles.info}>
         <Text
-          style={[styles.name, isActive && styles.nameActive]}
+          style={[styles.name, playing && styles.nameActive]}
           numberOfLines={1}
         >
           {station.name}
@@ -52,7 +56,7 @@ export function StationRow({
           </Text>
         )}
       </View>
-      {isActive && <Equalizer size={20} animated={isPlaying} />}
+      {playing && <Equalizer size={20} />}
       {onToggleFavorite && (
         <Pressable
           accessibilityRole="button"

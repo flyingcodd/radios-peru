@@ -12,6 +12,7 @@ export * from './SearchBar';
 export * from './SectionHeader';
 export * from './SettingsGroup';
 export * from './SettingsRow';
+export * from './Skeleton';
 export * from './Slider';
 export * from './Snackbar';
 export * from './Toggle';
