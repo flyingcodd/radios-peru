@@ -4,10 +4,10 @@ import {
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
 import { StyleSheet, View } from 'react-native';
-import { FavoritesScreen } from '../../features/favorites';
 import { MiniPlayer, usePlayer } from '../../features/player';
-import { ExploreScreen } from '../../features/stations';
 import { colors, typography } from '../../shared/config';
+import { ExploreScreen } from '../screens/ExploreScreen';
+import { FavoritesScreen } from '../screens/FavoritesScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import type { TabParamList } from './types';
@@ -22,9 +22,14 @@ const HomeTabIcon = ({ color }: { color: string }) => (
 const ExploreTabIcon = ({ color }: { color: string }) => (
   <CompassIcon color={color} size={22} />
 );
-const FavoritesTabIcon = ({ color }: { color: string }) => (
-  <Heart color={color} size={22} />
-);
+// Figma: el corazón va relleno cuando la tab está activa.
+const FavoritesTabIcon = ({
+  color,
+  focused,
+}: {
+  color: string;
+  focused: boolean;
+}) => <Heart color={color} fill={focused ? color : 'none'} size={22} />;
 const SettingsTabIcon = ({ color }: { color: string }) => (
   <Menu color={color} size={22} />
 );

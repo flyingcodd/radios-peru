@@ -12,6 +12,7 @@ const LABELS: Record<StationCategory, string> = {
   news: 'Noticias',
   music: 'Música',
   sports: 'Deportes',
+  culture: 'Cultura',
 };
 
 type Props = {

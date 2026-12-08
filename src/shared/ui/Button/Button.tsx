@@ -7,15 +7,18 @@ import {
   Text,
   type ViewStyle,
 } from 'react-native';
-import { colors, radius, spacing, typography } from '../../config';
+import { colors, radius, shadows, spacing, typography } from '../../config';
 
 type Variant = 'primary' | 'secondary';
+type Size = 'medium' | 'large';
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   /** Texto del botón. */
   title: string;
   /** Estilo visual. @default 'primary' */
   variant?: Variant;
+  /** Tamaño. 'large' (52 px) es la acción principal de una pantalla. @default 'medium' */
+  size?: Size;
   /** Muestra un spinner en lugar del texto y bloquea el toque. @default false */
   loading?: boolean;
   /**
@@ -35,6 +38,7 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
 export function Button({
   title,
   variant = 'primary',
+  size = 'medium',
   disabled = false,
   loading = false,
   style,
@@ -51,6 +55,8 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        size === 'large' && styles.large,
+        size === 'large' && variant === 'primary' && styles.glow,
         pressed && pressedStyles[variant],
         disabled && styles.disabled,
         loading && styles.loading,
@@ -60,7 +66,9 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={colors.text.onBrand} />
       ) : (
-        <Text style={styles.label}>{title}</Text>
+        <Text style={[styles.label, size === 'large' && styles.labelLarge]}>
+          {title}
+        </Text>
       )}
     </Pressable>
   );
@@ -76,9 +84,12 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.brand.primary },
   secondary: { backgroundColor: colors.bg.surfaceRaised },
+  large: { height: 52, paddingVertical: 0 },
+  glow: shadows.glowBrand,
   disabled: { opacity: 0.5 },
   loading: { backgroundColor: colors.bg.surface },
   label: { ...typography.buttonMedium, color: colors.text.onBrand },
+  labelLarge: typography.buttonLarge,
 });
 
 const pressedStyles = StyleSheet.create({

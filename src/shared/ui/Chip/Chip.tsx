@@ -47,23 +47,27 @@ export function Chip({
         style,
       ]}
     >
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, selected && styles.labelSelected]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    paddingVertical: spacing.sm,
+    height: 36,
+    justifyContent: 'center',
     paddingHorizontal: spacing.lg,
     borderRadius: radius.full,
   },
   idle: {
-    backgroundColor: colors.bg.surface,
+    backgroundColor: colors.bg.surfaceRaised,
     borderWidth: 1,
     borderColor: colors.border.default,
   },
   selected: { backgroundColor: colors.brand.primary },
   disabled: { opacity: 0.5 },
-  label: { ...typography.bodyMediumSemibold, color: colors.text.primary },
+  label: { ...typography.bodyMediumSemibold, color: colors.text.secondary },
+  labelSelected: { color: colors.text.onBrand },
 });

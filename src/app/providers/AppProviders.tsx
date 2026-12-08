@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StationsDependenciesProvider } from '../../features/stations';
 import { dependencies } from './dependencies';
 import { queryClient } from './queryClient';
+import { RecentlyPlayedSync } from './RecentlyPlayedSync';
 
 /** Todos los providers globales de la app, en un solo lugar. */
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -13,6 +14,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <StationsDependenciesProvider
           stationRepository={dependencies.stationRepository}
         >
+          <RecentlyPlayedSync />
           {children}
         </StationsDependenciesProvider>
       </QueryClientProvider>

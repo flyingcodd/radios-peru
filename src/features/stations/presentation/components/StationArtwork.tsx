@@ -40,6 +40,11 @@ function colorFor(id: string): string {
   return PALETTE[Math.abs(hash) % PALETTE.length];
 }
 
+// En tamaños chicos (filas, mini player) las iniciales van más grandes en
+// proporción, como en Figma: 56 px -> 16, 48 px -> 14.
+const initialsSize = (size: number) =>
+  Math.round(size * (size <= 64 ? 0.29 : 0.18));
+
 // Logo de la emisora, o un cuadro de color con sus iniciales si no tiene logo.
 export function StationArtwork({ station, size = 140 }: Props) {
   const box = { width: size, height: size };
@@ -50,7 +55,7 @@ export function StationArtwork({ station, size = 140 }: Props) {
   }
   return (
     <View style={[styles.base, box, { backgroundColor: colorFor(station.id) }]}>
-      <Text style={[styles.initials, { fontSize: size * 0.18 }]}>
+      <Text style={[styles.initials, { fontSize: initialsSize(size) }]}>
         {getStationInitials(station.name)}
       </Text>
     </View>
