@@ -11,7 +11,7 @@ import { colors, radius, spacing, typography } from '../../config';
 type Props = Omit<ViewProps, 'style' | 'children'> & {
   /** Texto de la etiqueta, por ejemplo "EN VIVO". */
   label: string;
-  /** Color del borde, el punto y el texto. @default colors.state.live */
+  /** Color del punto y el texto. @default colors.text.brand */
   color?: string;
   /** Muestra un punto antes del texto. @default false */
   withDot?: boolean;
@@ -31,13 +31,13 @@ type Props = Omit<ViewProps, 'style' | 'children'> & {
  */
 export function Badge({
   label,
-  color = colors.state.live,
+  color = colors.text.brand,
   withDot = false,
   style,
   ...rest
 }: Props) {
   return (
-    <View {...rest} style={[styles.base, { borderColor: color }, style]}>
+    <View {...rest} style={[styles.base, style]}>
       {withDot && <View style={[styles.dot, { backgroundColor: color }]} />}
       <Text style={[styles.label, { color }]}>{label}</Text>
     </View>
@@ -49,12 +49,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
-    gap: spacing.xs,
-    paddingVertical: spacing.xs,
-    paddingHorizontal: spacing.md,
+    gap: spacing.sm,
+    height: 24,
+    paddingHorizontal: spacing.sm,
     borderRadius: radius.full,
-    borderWidth: 1,
-    backgroundColor: 'rgba(0,0,0,0.25)',
+    backgroundColor: colors.bg.brandSubtle,
   },
   dot: { width: 6, height: 6, borderRadius: 3 },
   label: typography.overline,

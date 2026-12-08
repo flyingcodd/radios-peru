@@ -18,6 +18,8 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
   iconColor?: IconColor;
   /** Obligatorio: el botón no tiene texto visible. */
   accessibilityLabel: string;
+  /** Rellena el ícono con su color (p. ej. play sólido). @default false */
+  filled?: boolean;
   /** Diámetro del botón en px. @default 48 */
   size?: number;
   /** Estilo visual. @default 'surface' */
@@ -40,12 +42,14 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
 export function IconButton({
   icon: Icon,
   iconColor,
+  filled = false,
   size = 48,
   variant = 'surface',
   disabled = false,
   style,
   ...rest
 }: Props) {
+  const color = colors.icon[iconColor ?? defaultIconColor[variant]];
   return (
     <Pressable
       {...rest}
@@ -62,7 +66,8 @@ export function IconButton({
       ]}
     >
       <Icon
-        color={colors.icon[iconColor ?? defaultIconColor[variant]]}
+        color={color}
+        fill={filled ? color : 'none'}
         size={Math.round(size * 0.45)}
       />
     </Pressable>
