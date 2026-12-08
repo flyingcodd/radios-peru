@@ -5,6 +5,7 @@ export * from './Chip';
 export * from './Equalizer';
 export * from './Glow';
 export * from './IconButton';
+export * from './LogoMark';
 export * from './OptionRow';
 export * from './ScreenHeader';
 export * from './SearchBar';

@@ -1,0 +1,4 @@
+<resources>
+    <!-- colors.bg.app: fondo de la ventana antes de que cargue JS (sin flash blanco). -->
+    <color name="bg_app">#0B0C10</color>
+</resources>

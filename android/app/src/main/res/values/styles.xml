@@ -4,6 +4,8 @@
     <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- Mismo fondo que el splash de RN: el arranque nativo no se nota. -->
+        <item name="android:windowBackground">@color/bg_app</item>
     </style>
 
 </resources>
