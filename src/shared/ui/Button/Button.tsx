@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { colors, radius, shadows, spacing, typography } from '../../config';
 
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'medium' | 'large';
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
@@ -66,7 +66,13 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={colors.text.onBrand} />
       ) : (
-        <Text style={[styles.label, size === 'large' && styles.labelLarge]}>
+        <Text
+          style={[
+            styles.label,
+            size === 'large' && styles.labelLarge,
+            variant === 'ghost' && styles.labelGhost,
+          ]}
+        >
           {title}
         </Text>
       )}
@@ -84,15 +90,19 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.brand.primary },
   secondary: { backgroundColor: colors.bg.surfaceRaised },
+  // Figma: Ghost, sin fondo y texto de marca (acciones como "Cancelar").
+  ghost: { height: 40, paddingVertical: 0, paddingHorizontal: spacing.xl },
   large: { height: 52, paddingVertical: 0 },
   glow: shadows.glowBrand,
   disabled: { opacity: 0.5 },
   loading: { backgroundColor: colors.bg.surface },
   label: { ...typography.buttonMedium, color: colors.text.onBrand },
   labelLarge: typography.buttonLarge,
+  labelGhost: { color: colors.text.brand },
 });
 
 const pressedStyles = StyleSheet.create({
   primary: { backgroundColor: colors.brand.primaryPressed },
   secondary: { backgroundColor: colors.bg.surfacePressed },
+  ghost: { opacity: 0.6 },
 });

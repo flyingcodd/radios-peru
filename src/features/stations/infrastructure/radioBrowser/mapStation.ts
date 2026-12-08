@@ -14,5 +14,8 @@ export function mapStation(dto: RadioBrowserStationDto): Station {
       .split(',')
       .map(tag => tag.trim())
       .filter(Boolean),
+    // Radio Browser usa 0 y "UNKNOWN" cuando no lo sabe.
+    bitrate: dto.bitrate > 0 ? dto.bitrate : undefined,
+    codec: dto.codec && dto.codec !== 'UNKNOWN' ? dto.codec : undefined,
   };
 }

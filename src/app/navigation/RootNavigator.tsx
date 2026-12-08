@@ -5,6 +5,13 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { colors, fontFamily } from '../../shared/config';
+import {
+  AboutRoute,
+  LicensesRoute,
+  PrivacyPolicyRoute,
+  SupportRoute,
+} from './aboutRoutes';
+import { PlayerScreen } from '../screens/PlayerScreen';
 import { TabNavigator } from './TabNavigator';
 import type { RootStackParamList } from './types';
 
@@ -31,9 +38,23 @@ const navigationTheme: Theme = {
 export function RootNavigator() {
   return (
     <NavigationContainer theme={navigationTheme}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator
+        screenOptions={{ headerShown: false, animation: 'slide_from_right' }}
+      >
         <Stack.Screen name="Tabs" component={TabNavigator} />
-        {/* TODO: detalle de emisora y reproductor completo */}
+        <Stack.Screen name="About" component={AboutRoute} />
+        <Stack.Screen name="Support" component={SupportRoute} />
+        <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyRoute} />
+        <Stack.Screen name="Licenses" component={LicensesRoute} />
+        <Stack.Screen
+          name="Player"
+          component={PlayerScreen}
+          // Sube desde abajo y se cierra deslizando hacia abajo (iOS).
+          options={{
+            animation: 'slide_from_bottom',
+            gestureDirection: 'vertical',
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

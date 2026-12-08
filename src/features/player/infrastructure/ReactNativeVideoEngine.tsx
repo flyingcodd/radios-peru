@@ -9,11 +9,17 @@ import { usePlayerStore } from '../presentation/store/playerStore';
  * eventos reales del reproductor. Para cambiar de librería se reemplaza solo
  * este componente.
  */
-export function ReactNativeVideoEngine() {
+type Props = {
+  /** Seguir sonando con la pantalla apagada o en otra app. @default true */
+  playInBackground?: boolean;
+};
+
+export function ReactNativeVideoEngine({ playInBackground = true }: Props) {
   const station = usePlayerStore(state => state.station);
   const status = usePlayerStore(state => state.status);
   const session = usePlayerStore(state => state.session);
   const engine = usePlayerStore(state => state.engine);
+  const volume = usePlayerStore(state => state.volume);
   // ExoPlayer avisa "no está sonando" también mientras carga el buffer:
   // sin esto, cada corte de red se vería como una pausa del usuario.
   const isBuffering = useRef(false);
@@ -36,8 +42,9 @@ export function ReactNativeVideoEngine() {
         },
       }}
       paused={status === 'paused' || status === 'error'}
-      playInBackground
-      playWhenInactive
+      volume={volume}
+      playInBackground={playInBackground}
+      playWhenInactive={playInBackground}
       ignoreSilentSwitch="ignore"
       showNotificationControls
       style={styles.hidden}

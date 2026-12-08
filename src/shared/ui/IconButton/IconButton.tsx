@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { colors } from '../../config';
 
-type Variant = 'surface' | 'primary';
+type Variant = 'surface' | 'primary' | 'ghost';
 type IconColor = keyof typeof colors.icon;
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
@@ -77,16 +77,20 @@ export function IconButton({
 const defaultIconColor: Record<Variant, IconColor> = {
   surface: 'primary',
   primary: 'onBrand',
+  ghost: 'primary',
 };
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
   surface: { backgroundColor: colors.bg.surfaceRaised },
   primary: { backgroundColor: colors.brand.primary },
+  // Sin fondo, p. ej. la flecha atrás de un encabezado.
+  ghost: { backgroundColor: 'transparent' },
   disabled: { opacity: 0.5 },
 });
 
 const pressedStyles = StyleSheet.create({
   surface: { backgroundColor: colors.bg.surfacePressed },
   primary: { backgroundColor: colors.brand.primaryPressed },
+  ghost: { backgroundColor: colors.bg.surfacePressed },
 });

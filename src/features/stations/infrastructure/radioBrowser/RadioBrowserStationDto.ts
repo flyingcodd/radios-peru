@@ -9,4 +9,6 @@ export type RadioBrowserStationDto = {
   countrycode: string;
   state: string;
   clickcount: number;
+  bitrate: number;
+  codec: string;
 };

@@ -3,6 +3,8 @@ import {
   createBottomTabNavigator,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, View } from 'react-native';
 import { MiniPlayer, usePlayer } from '../../features/player';
 import { colors, typography } from '../../shared/config';
@@ -10,7 +12,7 @@ import { ExploreScreen } from '../screens/ExploreScreen';
 import { FavoritesScreen } from '../screens/FavoritesScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
-import type { TabParamList } from './types';
+import type { RootStackParamList, TabParamList } from './types';
 import { CompassIcon, Home, Heart, Menu } from 'lucide-react-native';
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -36,10 +38,19 @@ const SettingsTabIcon = ({ color }: { color: string }) => (
 
 // El MiniPlayer va encima de la barra para que se vea en todas las tabs.
 function TabBarWithMiniPlayer(props: BottomTabBarProps) {
-  const { station, status, toggle } = usePlayer();
+  const { station, status, errorMessage, toggle } = usePlayer();
+  // La barra se pinta fuera de las tabs: esto es la navegación del stack.
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (
     <View style={styles.tabBarContainer}>
-      <MiniPlayer station={station} status={status} onToggle={toggle} />
+      <MiniPlayer
+        station={station}
+        status={status}
+        errorMessage={errorMessage}
+        onToggle={toggle}
+        onPress={() => navigation.navigate('Player')}
+      />
       <BottomTabBar {...props} />
     </View>
   );

@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useFavoritesStore } from '../../features/favorites';
-import { usePlayerStore } from '../../features/player';
+import { usePlayerStore, useRecentlyPlayedStore } from '../../features/player';
 
 /**
- * Conecta player con favorites sin que se conozcan entre sí: cada vez que
- * empieza a sonar una emisora, se marca como escuchada en favoritos
- * (para el orden "Recientes"). No pinta nada.
+ * Cada vez que empieza a sonar una emisora la guarda en el historial
+ * ("Continúa escuchando") y la marca como escuchada en favoritos (orden
+ * "Recientes"), sin que player y favorites se conozcan. No pinta nada.
  */
 export function RecentlyPlayedSync() {
   useEffect(
@@ -16,6 +16,7 @@ export function RecentlyPlayedSync() {
           state.status === 'playing' &&
           (prev.status !== 'playing' || prev.station?.id !== state.station.id)
         ) {
+          useRecentlyPlayedStore.getState().add(state.station);
           useFavoritesStore.getState().markPlayed(state.station);
         }
       }),

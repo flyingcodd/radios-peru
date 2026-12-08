@@ -1,10 +1,19 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  type ImageStyle,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { colors, fontFamily, radius } from '../../../../shared/config';
 import type { Station } from '../../domain/Station';
 
 type Props = {
   station: Station;
   size?: number;
+  /** Se suma a los estilos base. Úsalo para cambiar el radio o la opacidad. */
+  style?: StyleProp<ImageStyle>;
 };
 
 // Colores de las portadas sin logo. No son tokens del design system.
@@ -41,20 +50,31 @@ function colorFor(id: string): string {
 }
 
 // En tamaños chicos (filas, mini player) las iniciales van más grandes en
-// proporción, como en Figma: 56 px -> 16, 48 px -> 14.
+// proporción, como en Figma: 56 px -> 16, 48 px -> 14. En la portada del
+// reproductor (296 px) Figma usa 34.
 const initialsSize = (size: number) =>
-  Math.round(size * (size <= 64 ? 0.29 : 0.18));
+  Math.min(34, Math.round(size * (size <= 64 ? 0.29 : 0.18)));
 
 // Logo de la emisora, o un cuadro de color con sus iniciales si no tiene logo.
-export function StationArtwork({ station, size = 140 }: Props) {
+export function StationArtwork({ station, size = 140, style }: Props) {
   const box = { width: size, height: size };
   if (station.logoUrl) {
     return (
-      <Image source={{ uri: station.logoUrl }} style={[styles.base, box]} />
+      <Image
+        source={{ uri: station.logoUrl }}
+        style={[styles.base, box, style]}
+      />
     );
   }
   return (
-    <View style={[styles.base, box, { backgroundColor: colorFor(station.id) }]}>
+    <View
+      style={[
+        styles.base,
+        box,
+        { backgroundColor: colorFor(station.id) },
+        style,
+      ]}
+    >
       <Text style={[styles.initials, { fontSize: initialsSize(size) }]}>
         {getStationInitials(station.name)}
       </Text>

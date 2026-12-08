@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react-native';
+import { Pause, Play } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { colors, radius, spacing, typography } from '../../../../shared/config';
@@ -8,12 +8,20 @@ import type { Station } from '../../domain/Station';
 type Props = {
   station: Station;
   isLive?: boolean;
-  // Lo conecta la pantalla con el caso de uso PlayStation: stations no depende de player.
+  /** Esta emisora está sonando: el botón muestra pausa. */
+  isPlaying?: boolean;
+  // Lo conecta la pantalla con el reproductor: stations no depende de player.
+  // Se llama tanto para reproducir como para pausar (según `isPlaying`).
   onPlay: (station: Station) => void;
 };
 
 // Figma: HeroCard (node 8:69).
-export function FeaturedStationCard({ station, isLive = true, onPlay }: Props) {
+export function FeaturedStationCard({
+  station,
+  isLive = true,
+  isPlaying = false,
+  onPlay,
+}: Props) {
   const subtitle = [station.tags[0], station.city].filter(Boolean).join(' · ');
   return (
     <View style={styles.card}>
@@ -33,9 +41,11 @@ export function FeaturedStationCard({ station, isLive = true, onPlay }: Props) {
           )}
         </View>
         <IconButton
-          icon={Play}
+          icon={isPlaying ? Pause : Play}
           filled
-          accessibilityLabel={`Reproducir ${station.name}`}
+          accessibilityLabel={
+            isPlaying ? `Pausar ${station.name}` : `Reproducir ${station.name}`
+          }
           onPress={() => onPlay(station)}
           size={64}
         />

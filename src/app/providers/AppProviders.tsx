@@ -5,6 +5,7 @@ import { StationsDependenciesProvider } from '../../features/stations';
 import { dependencies } from './dependencies';
 import { queryClient } from './queryClient';
 import { RecentlyPlayedSync } from './RecentlyPlayedSync';
+import { WifiOnlyGuard } from './WifiOnlyGuard';
 
 /** Todos los providers globales de la app, en un solo lugar. */
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -15,6 +16,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
           stationRepository={dependencies.stationRepository}
         >
           <RecentlyPlayedSync />
+          <WifiOnlyGuard />
           {children}
         </StationsDependenciesProvider>
       </QueryClientProvider>

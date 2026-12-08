@@ -6,4 +6,8 @@ export type Station = {
   city?: string;
   countryCode: string;
   tags: string[];
+  /** Calidad del stream en kbps, si la emisora la informa. */
+  bitrate?: number;
+  /** Formato del stream: MP3, AAC... */
+  codec?: string;
 };

@@ -13,6 +13,8 @@ import { PlayPauseButton } from './PlayPauseButton';
 type Props = {
   station: Station | null;
   status: PlaybackStatus;
+  /** Motivo concreto del error, si lo hay. */
+  errorMessage?: string | null;
   onToggle: () => void;
   onPress?: () => void;
 };
@@ -24,12 +26,19 @@ const STATUS_LABEL: Partial<Record<PlaybackStatus, string>> = {
 };
 
 // Se monta una sola vez en TabNavigator, encima de la barra de tabs.
-export function MiniPlayer({ station, status, onToggle, onPress }: Props) {
+export function MiniPlayer({
+  station,
+  status,
+  errorMessage,
+  onToggle,
+  onPress,
+}: Props) {
   if (!station) {
     return null;
   }
   const label =
-    STATUS_LABEL[status] ??
+    (status === 'error' && errorMessage) ||
+    STATUS_LABEL[status] ||
     ['En vivo', station.city].filter(Boolean).join(' · ');
 
   return (

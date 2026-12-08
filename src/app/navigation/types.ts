@@ -9,5 +9,10 @@ export type TabParamList = {
 
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList>;
-  // TODO: StationDetail, Player (reproductor completo)
+  About: undefined;
+  Support: undefined;
+  PrivacyPolicy: undefined;
+  Licenses: undefined;
+  /** Reproductor completo de la emisora que está sonando. */
+  Player: undefined;
 };

@@ -11,7 +11,13 @@ import { colors, radius, spacing, typography } from '../../config';
 type Props = Omit<ViewProps, 'style' | 'children'> & {
   /** Texto de la etiqueta, por ejemplo "EN VIVO". */
   label: string;
-  /** Color del punto y el texto. @default colors.text.brand */
+  /**
+   * brand: fondo rojo oscuro, texto en mayúsculas (EN VIVO).
+   * neutral: fondo gris, texto normal (En pausa, géneros).
+   * @default 'brand'
+   */
+  tone?: 'brand' | 'neutral';
+  /** Color del punto y el texto. @default según `tone` */
   color?: string;
   /** Muestra un punto antes del texto. @default false */
   withDot?: boolean;
@@ -31,15 +37,26 @@ type Props = Omit<ViewProps, 'style' | 'children'> & {
  */
 export function Badge({
   label,
-  color = colors.text.brand,
+  tone = 'brand',
+  color = tone === 'brand' ? colors.text.brand : colors.text.secondary,
   withDot = false,
   style,
   ...rest
 }: Props) {
   return (
-    <View {...rest} style={[styles.base, style]}>
+    <View
+      {...rest}
+      style={[styles.base, tone === 'neutral' && styles.neutral, style]}
+    >
       {withDot && <View style={[styles.dot, { backgroundColor: color }]} />}
-      <Text style={[styles.label, { color }]}>{label}</Text>
+      <Text
+        style={[
+          tone === 'brand' ? styles.label : styles.labelNeutral,
+          { color },
+        ]}
+      >
+        {label}
+      </Text>
     </View>
   );
 }
@@ -55,6 +72,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.bg.brandSubtle,
   },
+  neutral: { backgroundColor: colors.bg.surfaceRaised },
   dot: { width: 6, height: 6, borderRadius: 3 },
   label: typography.overline,
+  labelNeutral: typography.captionSemibold,
 });
