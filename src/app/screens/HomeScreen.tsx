@@ -24,6 +24,7 @@ import { colors, spacing, typography } from '../../shared/config';
 import { getGreeting } from '../../shared/lib';
 import { IconButton, SectionHeader } from '../../shared/ui';
 import type { RootStackParamList, TabParamList } from '../navigation/types';
+import { useOpenStation } from '../navigation/useOpenStation';
 
 type HomeNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<TabParamList, 'Home'>,
@@ -52,14 +53,8 @@ export function HomeScreen() {
   const { station: current, isPlaying, play, pause } = usePlayer();
   const { isFavorite, toggle: toggleFavorite } = useFavoriteActions();
 
+  const openStation = useOpenStation();
   const goToExplore = () => navigation.navigate('Explore');
-
-  // Tocar una emisora la pone a sonar y abre el reproductor. La lista de la
-  // que viene es la cola de anterior/siguiente.
-  const openStation = (queue: Station[]) => (station: Station) => {
-    play(station, queue);
-    navigation.navigate('Player');
-  };
 
   // El botón del hero es play/pausa: no abre el reproductor.
   const featuredIsPlaying = isPlaying && current?.id === featured?.id;
@@ -112,7 +107,7 @@ export function HomeScreen() {
         />
         <StationCarousel
           stations={popular}
-          onPressStation={openStation(popular)}
+          onPressStation={station => openStation(station, popular)}
         />
       </View>
 
@@ -124,7 +119,7 @@ export function HomeScreen() {
               <StationRow
                 key={station.id}
                 station={station}
-                onPress={openStation(recent)}
+                onPress={item => openStation(item, recent)}
                 isActive={station.id === current?.id}
                 isPlaying={isPlaying}
                 isFavorite={isFavorite(station.id)}

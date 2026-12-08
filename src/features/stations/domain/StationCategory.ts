@@ -8,3 +8,6 @@ export const STATION_CATEGORIES: readonly StationCategory[] = [
   'sports',
   'culture',
 ];
+
+/** Un género concreto: toda categoría menos "Todas". */
+export type StationGenre = Exclude<StationCategory, 'all'>;

@@ -1,9 +1,11 @@
 // API pública de la feature stations.
 export type { Station } from './domain/Station';
-export type { StationCategory } from './domain/StationCategory';
+export type { StationCategory, StationGenre } from './domain/StationCategory';
 export { STATION_CATEGORIES } from './domain/StationCategory';
 export type { StationCity } from './domain/StationCity';
 export { STATION_CITIES } from './domain/StationCity';
+export type { StationRegion } from './domain/StationRegion';
+export { filterByRegion, STATION_REGIONS } from './domain/StationRegion';
 export type {
   StationError,
   StationRepository,
@@ -26,7 +28,9 @@ export { useStationSearch } from './presentation/hooks/useStationSearch';
 export { CategoryFilter } from './presentation/components/CategoryFilter';
 export { CITY_LABELS, CityFilter } from './presentation/components/CityFilter';
 export { FeaturedStationCard } from './presentation/components/FeaturedStationCard';
+export { GenreBanner } from './presentation/components/GenreBanner';
 export { GenreGrid } from './presentation/components/GenreGrid';
+export { GENRES } from './presentation/genres';
 export { StationArtwork } from './presentation/components/StationArtwork';
 export { StationCard } from './presentation/components/StationCard';
 export { StationCarousel } from './presentation/components/StationCarousel';

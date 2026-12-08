@@ -14,6 +14,7 @@ import { usePlayer } from '../../features/player';
 import { StationRow } from '../../features/stations';
 import { colors, spacing, typography } from '../../shared/config';
 import type { TabParamList } from '../navigation/types';
+import { useOpenStation } from '../navigation/useOpenStation';
 
 // Tab "Favoritos" (Figma: 09 · Favoritos y 10 · Favoritos vacío).
 // Vive en app/ porque combina favorites, stations y player.
@@ -24,7 +25,8 @@ export function FavoritesScreen() {
 
   const { stations, count } = useFavorites(order);
   const { toggle } = useFavoriteActions();
-  const { station: current, isPlaying, play } = usePlayer();
+  const { station: current, isPlaying } = usePlayer();
+  const openStation = useOpenStation();
 
   return (
     <ScrollView
@@ -49,7 +51,7 @@ export function FavoritesScreen() {
               <StationRow
                 key={station.id}
                 station={station}
-                onPress={play}
+                onPress={item => openStation(item, stations)}
                 isActive={station.id === current?.id}
                 isPlaying={isPlaying}
                 isFavorite

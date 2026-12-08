@@ -1,8 +1,14 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { StationGenre } from '../../features/stations';
+
+export type ExploreStackParamList = {
+  ExploreHome: undefined;
+  Genre: { genre: StationGenre };
+};
 
 export type TabParamList = {
   Home: undefined;
-  Explore: undefined;
+  Explore: NavigatorScreenParams<ExploreStackParamList> | undefined;
   Favorites: undefined;
   Settings: undefined;
 };

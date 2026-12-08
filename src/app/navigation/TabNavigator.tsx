@@ -8,10 +8,10 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, View } from 'react-native';
 import { MiniPlayer, usePlayer } from '../../features/player';
 import { colors, typography } from '../../shared/config';
-import { ExploreScreen } from '../screens/ExploreScreen';
 import { FavoritesScreen } from '../screens/FavoritesScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { ExploreNavigator } from './ExploreNavigator';
 import type { RootStackParamList, TabParamList } from './types';
 import { CompassIcon, Home, Heart, Menu } from 'lucide-react-native';
 
@@ -80,7 +80,7 @@ export function TabNavigator() {
       />
       <Tab.Screen
         name="Explore"
-        component={ExploreScreen}
+        component={ExploreNavigator}
         options={{
           title: 'Explorar',
           tabBarIcon: ExploreTabIcon,
