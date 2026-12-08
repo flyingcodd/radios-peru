@@ -66,6 +66,10 @@ export function SleepTimerSheet({ visible, onClose }: Props) {
           // Con un temporizador activo, la acción secundaria lo apaga.
           title={active ? 'Desactivar temporizador' : 'Cancelar'}
           variant="ghost"
+          // Mismo alto y ancho que la acción principal: sin fondo se ve
+          // igual de discreto, pero es mucho más fácil de tocar.
+          size="large"
+          style={styles.fullWidth}
           onPress={() => {
             if (active) {
               cancel();
