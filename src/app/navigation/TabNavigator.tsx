@@ -17,7 +17,6 @@ import { CompassIcon, Home, Heart, Menu } from 'lucide-react-native';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
-// TODO: cambiar los glifos por íconos reales cuando se elija librería de íconos.
 const HomeTabIcon = ({ color }: { color: string }) => (
   <Home color={color} size={22} />
 );
@@ -106,5 +105,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg.surface,
     borderTopColor: colors.border.subtle,
   },
-  icon: { fontSize: 22 },
 });

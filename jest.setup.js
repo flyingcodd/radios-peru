@@ -16,3 +16,21 @@ jest.mock('react-native-video', () => ({
   __esModule: true,
   default: () => null,
 }));
+
+// react-native-mmkv es nativo (Nitro): en los tests se guarda en memoria.
+jest.mock('react-native-mmkv', () => ({
+  createMMKV: () => {
+    const values = new Map();
+    return {
+      getString: key => values.get(key),
+      set: (key, value) => values.set(key, value),
+      remove: key => values.delete(key),
+      clearAll: () => values.clear(),
+    };
+  },
+}));
+
+// Mock oficial de netinfo: el módulo nativo no existe en los tests.
+jest.mock('@react-native-community/netinfo', () =>
+  require('@react-native-community/netinfo/jest/netinfo-mock'),
+);
