@@ -1,5 +1,5 @@
 import {
-  FileText,
+  // FileText,
   Heart,
   Mail,
   Radio,
@@ -40,7 +40,7 @@ export function AboutScreen({
   onBack,
   onOpenSupport,
   onOpenPrivacy,
-  onOpenLicenses,
+  // onOpenLicenses,
 }: Props) {
   const insets = useSafeAreaInsets();
   return (
@@ -90,12 +90,12 @@ export function AboutScreen({
               subtitle="Cómo cuidamos tu información"
               onPress={onOpenPrivacy}
             />
-            <SettingsRow
+            {/* <SettingsRow
               icon={FileText}
               title="Licencias de código abierto"
               subtitle="Librerías que hacen posible la app"
               onPress={onOpenLicenses}
-            />
+            /> */}
             {canRateApp && (
               <SettingsRow
                 icon={Star}

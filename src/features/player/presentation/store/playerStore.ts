@@ -45,9 +45,15 @@ type PlayerState = {
    * Deja el estado en 'error' con el mensaje; reanudar vuelve a intentarlo.
    */
   block: (message: string) => void;
-  /** Pausa la radio cuando pase el tiempo elegido. Reemplaza al anterior. */
+  /**
+   * Pausa la radio cuando pase el tiempo elegido. Reemplaza al anterior.
+   * El store solo guarda la hora de fin; la cuenta la lleva el motor de
+   * audio (infrastructure/), que llama a expireSleepTimer al vencer.
+   */
   startSleepTimer: (option: SleepTimerOption) => void;
   cancelSleepTimer: () => void;
+  /** Venció el temporizador: lo quita y pausa. No hace nada si no hay uno. */
+  expireSleepTimer: () => void;
 
   /**
    * Eventos que reporta el motor de audio (infrastructure/). La UI no los
@@ -58,15 +64,6 @@ type PlayerState = {
     playbackChanged: (isPlaying: boolean) => void;
     failed: () => void;
   };
-};
-
-// El setTimeout vive fuera del estado: no es un dato para la UI.
-let sleepTimeout: ReturnType<typeof setTimeout> | null = null;
-const clearSleepTimeout = () => {
-  if (sleepTimeout) {
-    clearTimeout(sleepTimeout);
-    sleepTimeout = null;
-  }
 };
 
 /** La cola tiene que incluir la emisora; si no, la emisora queda sola. */
@@ -122,26 +119,28 @@ export const usePlayerStore = create<PlayerState>()((set, get) => ({
       get().resume();
     }
   },
-  stop: () => set({ station: null, status: 'idle', errorMessage: null }),
+  stop: () =>
+    set({
+      station: null,
+      status: 'idle',
+      errorMessage: null,
+      sleepTimer: null,
+    }),
   block: message => {
     if (get().station) {
       set({ status: 'error', errorMessage: message });
     }
   },
 
-  startSleepTimer: option => {
-    clearSleepTimeout();
-    const endsAt = sleepTimerEndsAt(option);
-    sleepTimeout = setTimeout(() => {
-      sleepTimeout = null;
-      set({ sleepTimer: null });
-      get().pause();
-    }, endsAt - Date.now());
-    set({ sleepTimer: { option, endsAt } });
-  },
-  cancelSleepTimer: () => {
-    clearSleepTimeout();
+  startSleepTimer: option =>
+    set({ sleepTimer: { option, endsAt: sleepTimerEndsAt(option) } }),
+  cancelSleepTimer: () => set({ sleepTimer: null }),
+  expireSleepTimer: () => {
+    if (!get().sleepTimer) {
+      return;
+    }
     set({ sleepTimer: null });
+    get().pause();
   },
 
   engine: {

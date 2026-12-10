@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { StyleSheet } from 'react-native';
-import Video from 'react-native-video';
+import Video, { type VideoRef } from 'react-native-video';
 import { useStationLogoUrl } from '../../stations';
 import { usePlayerStore } from '../presentation/store/playerStore';
+import { useSleepTimer } from './sleepTimer/useSleepTimer';
 
 /**
  * ADAPTADOR: motor de audio con react-native-video. Se monta una sola vez
@@ -25,6 +26,15 @@ export function ReactNativeVideoEngine({ playInBackground = true }: Props) {
   // ExoPlayer avisa "no está sonando" también mientras carga el buffer:
   // sin esto, cada corte de red se vería como una pausa del usuario.
   const isBuffering = useRef(false);
+  const videoRef = useRef<VideoRef>(null);
+
+  useSleepTimer(() => {
+    usePlayerStore.getState().expireSleepTimer();
+    // Con la pantalla apagada React puede tardar en volver a dibujar y el
+    // prop `paused` no llegaría a tiempo: se pausa el reproductor nativo
+    // directamente. Al reanudar se monta un reproductor nuevo (key).
+    videoRef.current?.pause();
+  });
 
   if (!station) {
     return null;
@@ -34,6 +44,7 @@ export function ReactNativeVideoEngine({ playInBackground = true }: Props) {
     <Video
       // Emisora nueva o reanudar = reproductor nuevo conectado en vivo.
       key={`${station.id}-${session}`}
+      ref={videoRef}
       source={{
         uri: station.streamUrl,
         // Lo que se ve en la notificación y en la pantalla de bloqueo.

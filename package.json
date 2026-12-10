@@ -63,5 +63,13 @@
   },
   "engines": {
     "node": ">= 22.11.0"
+  },
+  "codegenConfig": {
+    "name": "RadiosPeruSpecs",
+    "type": "modules",
+    "jsSrcsDir": "src/features/player/infrastructure/sleepTimer/native",
+    "android": {
+      "javaPackageName": "com.radiosperu.specs"
+    }
   }
 }
