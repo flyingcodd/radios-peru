@@ -67,6 +67,9 @@ export function Button({
         <ActivityIndicator color={colors.text.onBrand} />
       ) : (
         <Text
+          numberOfLines={1}
+          textBreakStrategy="simple"
+          maxFontSizeMultiplier={1.3}
           style={[
             styles.label,
             size === 'large' && styles.labelLarge,
