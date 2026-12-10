@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { StyleSheet } from 'react-native';
 import Video from 'react-native-video';
+import { useStationLogoUrl } from '../../stations';
 import { usePlayerStore } from '../presentation/store/playerStore';
 
 /**
@@ -20,6 +21,7 @@ export function ReactNativeVideoEngine({ playInBackground = true }: Props) {
   const session = usePlayerStore(state => state.session);
   const engine = usePlayerStore(state => state.engine);
   const volume = usePlayerStore(state => state.volume);
+  const logoUrl = useStationLogoUrl(station);
   // ExoPlayer avisa "no está sonando" también mientras carga el buffer:
   // sin esto, cada corte de red se vería como una pausa del usuario.
   const isBuffering = useRef(false);
@@ -38,7 +40,7 @@ export function ReactNativeVideoEngine({ playInBackground = true }: Props) {
         metadata: {
           title: station.name,
           artist: station.city ? `En vivo · ${station.city}` : 'En vivo',
-          imageUri: station.logoUrl,
+          imageUri: logoUrl,
         },
       }}
       paused={status === 'paused' || status === 'error'}

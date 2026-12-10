@@ -6,7 +6,7 @@ export function mapStation(dto: RadioBrowserStationDto): Station {
     id: dto.stationuuid,
     name: dto.name.trim(),
     streamUrl: dto.url_resolved || dto.url,
-    logoUrl: dto.favicon || undefined,
+    logoUrl: toLogoUrl(dto.favicon),
     // Radio Browser no tiene ciudad; "state" es la región (Lima, Arequipa...).
     city: dto.state || undefined,
     countryCode: dto.countrycode,
@@ -18,4 +18,11 @@ export function mapStation(dto: RadioBrowserStationDto): Station {
     bitrate: dto.bitrate > 0 ? dto.bitrate : undefined,
     codec: dto.codec && dto.codec !== 'UNKNOWN' ? dto.codec : undefined,
   };
+}
+
+// Radio Browser a veces trae basura en favicon ("", "null", rutas sin
+// dominio): solo se acepta una URL http(s).
+function toLogoUrl(favicon: string | undefined): string | undefined {
+  const url = favicon?.trim();
+  return url && /^https?:\/\//i.test(url) ? url : undefined;
 }

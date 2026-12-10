@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Image,
   type ImageStyle,
@@ -8,6 +9,7 @@ import {
 } from 'react-native';
 import { colors, fontFamily, radius } from '../../../../shared/config';
 import type { Station } from '../../domain/Station';
+import { useStationLogoUrl } from '../hooks/useLogoOverrides';
 
 type Props = {
   station: Station;
@@ -55,14 +57,20 @@ function colorFor(id: string): string {
 const initialsSize = (size: number) =>
   Math.min(34, Math.round(size * (size <= 64 ? 0.29 : 0.18)));
 
-// Logo de la emisora, o un cuadro de color con sus iniciales si no tiene logo.
+// Logo de la emisora (el corregido en logos.json si lo hay), o un cuadro de
+// color con sus iniciales si no tiene logo o la imagen no carga.
 export function StationArtwork({ station, size = 140, style }: Props) {
+  const logoUrl = useStationLogoUrl(station);
+  // Se guarda la URL que falló, no un booleano: si cambia el logo (por
+  // ejemplo, llega la corrección), se vuelve a intentar solo.
+  const [failedUrl, setFailedUrl] = useState<string>();
   const box = { width: size, height: size };
-  if (station.logoUrl) {
+  if (logoUrl && logoUrl !== failedUrl) {
     return (
       <Image
-        source={{ uri: station.logoUrl }}
+        source={{ uri: logoUrl }}
         style={[styles.base, box, style]}
+        onError={() => setFailedUrl(logoUrl)}
       />
     );
   }

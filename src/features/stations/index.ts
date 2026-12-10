@@ -10,6 +10,11 @@ export type {
   StationError,
   StationRepository,
 } from './domain/StationRepository';
+export type {
+  LogoOverrideRepository,
+  LogoOverrides,
+} from './domain/LogoOverrides';
+export { resolveLogoUrl } from './domain/LogoOverrides';
 
 export { getTopStations } from './application/GetTopStations';
 export { getStationsByCategory } from './application/GetStationsByCategory';
@@ -17,6 +22,7 @@ export { getStationsByCity } from './application/GetStationsByCity';
 export { searchStations } from './application/SearchStations';
 
 export { RadioBrowserStationRepository } from './infrastructure/radioBrowser/RadioBrowserStationRepository';
+export { RemoteLogoOverrideRepository } from './infrastructure/logoOverrides/RemoteLogoOverrideRepository';
 
 export { StationsDependenciesProvider } from './presentation/StationsDependencies';
 export { stationKeys } from './presentation/hooks/stationKeys';
@@ -24,6 +30,10 @@ export { useTopStations } from './presentation/hooks/useTopStations';
 export { useStationsByCategory } from './presentation/hooks/useStationsByCategory';
 export { useStationsByCity } from './presentation/hooks/useStationsByCity';
 export { useStationSearch } from './presentation/hooks/useStationSearch';
+export {
+  useLogoOverrides,
+  useStationLogoUrl,
+} from './presentation/hooks/useLogoOverrides';
 
 export { CategoryFilter } from './presentation/components/CategoryFilter';
 export { CITY_LABELS, CityFilter } from './presentation/components/CityFilter';

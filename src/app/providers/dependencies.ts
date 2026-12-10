@@ -1,9 +1,13 @@
-import { RadioBrowserStationRepository } from '../../features/stations';
+import {
+  RadioBrowserStationRepository,
+  RemoteLogoOverrideRepository,
+} from '../../features/stations';
 import {
   createAxiosHttpClient,
   createRadioBrowserClient,
 } from '../../shared/api';
 import { env } from '../../shared/config';
+import { storage } from '../../shared/storage';
 
 // COMPOSITION ROOT: el único lugar donde se eligen las implementaciones
 // concretas. Las features solo conocen sus puertos.
@@ -21,6 +25,16 @@ export const appApiHttp = createAxiosHttpClient({
   getAuthToken: () => null,
 });
 
+/** logos.json en el Worker de Cloudflare: logos corregidos a mano. */
+const logoOverridesHttp = createAxiosHttpClient({
+  baseURL: env.logoOverridesUrl,
+  timeout: 5_000,
+});
+
 export const dependencies = {
   stationRepository: new RadioBrowserStationRepository(radioBrowserHttp),
+  logoOverrideRepository: new RemoteLogoOverrideRepository(
+    logoOverridesHttp,
+    storage,
+  ),
 };

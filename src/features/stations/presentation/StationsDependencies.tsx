@@ -1,7 +1,11 @@
 import { createContext, useContext, type ReactNode } from 'react';
+import type { LogoOverrideRepository } from '../domain/LogoOverrides';
 import type { StationRepository } from '../domain/StationRepository';
 
-type Dependencies = { stationRepository: StationRepository };
+type Dependencies = {
+  stationRepository: StationRepository;
+  logoOverrideRepository: LogoOverrideRepository;
+};
 
 const StationsDependenciesContext = createContext<Dependencies | null>(null);
 

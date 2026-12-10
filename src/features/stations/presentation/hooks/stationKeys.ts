@@ -13,4 +13,5 @@ export const stationKeys = {
     [...stationKeys.all, 'city', { city, countryCode, limit }] as const,
   search: (query: string, countryCode: string) =>
     [...stationKeys.all, 'search', { query, countryCode }] as const,
+  logoOverrides: () => [...stationKeys.all, 'logoOverrides'] as const,
 };

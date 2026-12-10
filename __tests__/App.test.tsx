@@ -14,6 +14,10 @@ jest.mock('../src/app/providers/dependencies', () => ({
       getTop: () => Promise.resolve({ ok: true, value: [] }),
       getByCategory: () => Promise.resolve({ ok: true, value: [] }),
     },
+    logoOverrideRepository: {
+      getCached: () => undefined,
+      fetch: () => Promise.resolve({ ok: true, value: {} }),
+    },
   },
 }));
 

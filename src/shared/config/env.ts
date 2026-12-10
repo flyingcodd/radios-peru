@@ -16,6 +16,10 @@ export const env = {
   appApiUrl: required('APP_API_URL', Config.APP_API_URL),
   /** País por defecto para las consultas de emisoras (ISO 3166-1). */
   countryCode: Config.COUNTRY_CODE ?? 'PE',
+  /** Logos corregidos a mano para emisoras con el logo roto en Radio Browser. */
+  logoOverridesUrl:
+    Config.LOGO_OVERRIDES_URL ??
+    'https://logos-radio-peru.jhonramos0101.workers.dev/logos.json',
   /** Radio Browser pide un User-Agent que identifique a la app. */
   userAgent: `RadiosPeru/${version}`,
   /** Versión de la app (la de package.json). */

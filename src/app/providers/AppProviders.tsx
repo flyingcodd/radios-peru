@@ -14,6 +14,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <StationsDependenciesProvider
           stationRepository={dependencies.stationRepository}
+          logoOverrideRepository={dependencies.logoOverrideRepository}
         >
           <RecentlyPlayedSync />
           <WifiOnlyGuard />
