@@ -30,7 +30,14 @@ export function FeaturedStationCard({
 
       {isLive && <Badge label="EN VIVO" withDot />}
       <View style={styles.footer}>
-        <View style={styles.texts}>
+        <View
+          style={styles.texts}
+          accessible
+          accessibilityRole="text"
+          accessibilityLabel={
+            station.name + (subtitle.length > 0 ? `, ${subtitle}` : '')
+          }
+        >
           <Text style={styles.name} numberOfLines={2}>
             {station.name}
           </Text>

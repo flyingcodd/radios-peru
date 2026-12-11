@@ -6,7 +6,13 @@ import {
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Search } from 'lucide-react-native';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  AccessibilityInfo,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFavoriteActions } from '../../features/favorites';
 import { usePlayer, useRecentlyPlayedStore } from '../../features/player';
@@ -77,8 +83,12 @@ export function HomeScreen() {
   const handleFeatured = (station: Station) => {
     if (featuredIsPlaying) {
       pause();
+      AccessibilityInfo.announceForAccessibility(`Pausaste ${station.name}`);
     } else {
       play(station, [station]);
+      AccessibilityInfo.announceForAccessibility(
+        `Reproduciendo ${station.name}`,
+      );
     }
   };
 

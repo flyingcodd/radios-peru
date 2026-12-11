@@ -1,5 +1,11 @@
 import { Heart } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  AccessibilityInfo,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { colors, radius, spacing, typography } from '../../../../shared/config';
 import { Equalizer } from '../../../../shared/ui';
 import type { Station } from '../../domain/Station';
@@ -64,7 +70,14 @@ export function StationRow({
             isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'
           }
           hitSlop={spacing.sm}
-          onPress={() => onToggleFavorite(station)}
+          onPress={() => {
+            AccessibilityInfo.announceForAccessibility(
+              isFavorite
+                ? `Quitaste ${station.name} de favoritos`
+                : `Agregaste ${station.name} a favoritos`,
+            );
+            onToggleFavorite(station);
+          }}
         >
           <Heart
             size={24}

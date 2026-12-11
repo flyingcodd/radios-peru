@@ -39,7 +39,9 @@ export function SectionHeader({
 }: Props) {
   return (
     <View {...rest} style={[styles.row, style]}>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.title} accessibilityRole="header">
+        {title}
+      </Text>
       {actionLabel && onAction && (
         <Pressable
           accessibilityRole="button"

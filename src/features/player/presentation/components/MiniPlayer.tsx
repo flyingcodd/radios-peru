@@ -1,4 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  AccessibilityInfo,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import {
   colors,
   radius,
@@ -61,7 +67,14 @@ export function MiniPlayer({
       </View>
       <PlayPauseButton
         isPlaying={status === 'playing' || status === 'loading'}
-        onToggle={onToggle}
+        onToggle={() => {
+          onToggle();
+          AccessibilityInfo.announceForAccessibility(
+            status === 'playing'
+              ? `Pausaste ${station.name}`
+              : `Reproduciendo ${station.name}`,
+          );
+        }}
       />
     </Pressable>
   );
